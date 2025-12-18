@@ -3,21 +3,25 @@ package com.projecttemplate;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.projecttemplate.fragment.FavoriteFragment;
 import com.projecttemplate.fragment.HistoryFragment;
 import com.projecttemplate.fragment.HomeFragment;
 
-public class MyViewPagerAdapter extends FragmentPagerAdapter {
-    public MyViewPagerAdapter(@NonNull FragmentManager fm, int behavior) {
-        super(fm, behavior);
+public class MyViewPagerAdapter extends FragmentStateAdapter {
+
+
+    public MyViewPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
+        super(fragmentActivity);
     }
 
     @NonNull
     @Override
-    public Fragment getItem(int position) {
+    public Fragment createFragment(int position) {
         switch (position) {
             case 0:
                 return new HomeFragment();
@@ -31,29 +35,7 @@ public class MyViewPagerAdapter extends FragmentPagerAdapter {
     }
 
     @Override
-    public int getCount() {
+    public int getItemCount() {
         return 3;
-    }
-
-    @Nullable
-    @Override
-    public CharSequence getPageTitle(int position) {
-
-        String title = "";
-
-        switch (position) {
-            case 0:
-                title = "Home";
-            case 1:
-                title = "Favorite";
-                break;
-            case 2:
-                title = "History";
-                break;
-
-
-        }
-
-        return title;
     }
 }
